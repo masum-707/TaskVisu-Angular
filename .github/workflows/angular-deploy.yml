@@ -1,3 +1,4 @@
+
 name: Angular Deployment
 
 on:
@@ -32,11 +33,14 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload build artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/TaskVisu/browser
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
