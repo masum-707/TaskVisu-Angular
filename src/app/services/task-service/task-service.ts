@@ -3,8 +3,8 @@ import { task, Task } from '../../models/task.model';
 import { ApiService } from '../api-service/api-service';
 import { FormService } from '../form-service/form';
 import { Router } from '@angular/router';
-import { LocalStorage } from '../localStorage-service/local-storage';
 import { ConfirmService } from '../confirm-service/confirm-service';
+import { ToastService } from '../toast-service/toast-service';
 
 @Injectable({
   providedIn: 'root',
@@ -12,6 +12,7 @@ import { ConfirmService } from '../confirm-service/confirm-service';
 export class TaskService {
   formService = inject(FormService);
   confirm = inject(ConfirmService);
+  toastService = inject(ToastService);
   router = inject(Router);
   existingTaskById = signal<any>({});
 
@@ -88,10 +89,13 @@ export class TaskService {
 
   deleteTask(taskId: any) {
     try {
-      this.taskApiService.deleteTask(taskId);
+      void this.taskApiService
+        .deleteTask(taskId)
+        .then(() => this.toastService.show('Task deleted successfully'))
+        .catch((error) => console.error('Failed to delete task', error));
       // console.log(`successfully delete task ,Task Id`, taskId);
     } catch (e) {
-      console.log(`failed to delete task`, e);
+      // console.log(`failed to delete task`, e);
     }
   }
   async updateTask(taskId: any) {

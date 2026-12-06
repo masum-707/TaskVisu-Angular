@@ -1,5 +1,8 @@
 <app-navbar-component></app-navbar-component>
 <app-confirm-dialog></app-confirm-dialog>
+@if (toastService.message(); as message) {
+  <div class="toast-message" role="status" aria-live="polite">{{ message }}</div>
+}
 <!-- <app-sidebar-component></app-sidebar-component> -->
 <!-- <app-login-component></app-login-component> -->
 <app-task-form></app-task-form>

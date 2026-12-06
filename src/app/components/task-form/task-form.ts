@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { ApiService } from '../../services/api-service/api-service';
 import { TaskService } from '../../services/task-service/task-service';
 import { ConfirmService } from '../../services/confirm-service/confirm-service';
+import { ToastService } from '../../services/toast-service/toast-service';
 
 @Component({
   selector: 'app-task-form',
@@ -16,6 +17,7 @@ import { ConfirmService } from '../../services/confirm-service/confirm-service';
 export class TaskForm {
   formService = inject(FormService);
   confirm = inject(ConfirmService);
+  toastService = inject(ToastService);
   router = inject(Router);
   apiService = inject(ApiService);
   taskService = inject(TaskService);
@@ -66,13 +68,15 @@ export class TaskForm {
         }
 
         await this.apiService.updateExistingTask(this.taskService.task().id as number, updateTask);
+        this.toastService.show('Task updated successfully');
         this.formService.formStatus.set(false);
         this.taskForm.reset();
         this.taskService.existingTaskById.set({});
         // console.log(this.taskService.task());
       } else {
         await this.apiService.createTask(this.taskForm.value);
-        // console.log(this.taskForm.value);
+        this.toastService.show('Task created successfully');
+        console.log(this.taskForm.value);
         this.formService.formStatus.set(false);
         this.taskForm.reset();
         this.router.navigate(['/tasks']);

@@ -4,6 +4,7 @@ import { ApiService } from '../../services/api-service/api-service';
 import { AuthService } from '../../services/auth-service/auth-service';
 import { TaskService } from '../../services/task-service/task-service';
 import { Router } from '@angular/router';
+import { ToastService } from '../../services/toast-service/toast-service';
 
 @Component({
   selector: 'app-login-component',
@@ -16,6 +17,7 @@ export class LoginComponent {
   loginApi = inject(ApiService);
   authService = inject(AuthService);
   taskService = inject(TaskService);
+  toastService = inject(ToastService);
   errorMessage = signal('');
   passwordVisible = signal(false);
 
@@ -38,6 +40,7 @@ export class LoginComponent {
       this.login.reset();
       this.authService.setSession(data.user, data.token);
       this.errorMessage.set('');
+      this.toastService.show('Login successful');
       this.router.navigate(['/dashboard']);
     } catch (e: any) {
       this.errorMessage.set(e?.message || 'An unknown error occurred');
