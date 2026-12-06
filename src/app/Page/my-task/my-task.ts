@@ -27,16 +27,16 @@ export class MyTask {
     );
   }
    ngOnDestroy(): void {
-    //Called once, before the instance is destroyed.
-    //Add 'implements OnDestroy' to the class.
-    this.taskService.page.set(1);
-    this.taskService.sortBy.set('');
-    this.taskService.sortType.set('');
-    this.taskService.text.set('');
+     //Called once, before the instance is destroyed.
+     //Add 'implements OnDestroy' to the class.
+     this.taskService.page.set(1);
+     this.taskService.sortBy.set('');
+     this.taskService.sortType.set('');
+     this.taskService.text.set('');
      this.taskService.taskList.set([]);
      this.authService.myTask.set(false);
-    console.log('My task component destroy');
-  }
+     // console.log('My task component destroy');
+   }
 
   
 }

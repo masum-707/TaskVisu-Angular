@@ -69,10 +69,10 @@ export class TaskForm {
         this.formService.formStatus.set(false);
         this.taskForm.reset();
         this.taskService.existingTaskById.set({});
-        console.log(this.taskService.task());
+        // console.log(this.taskService.task());
       } else {
         await this.apiService.createTask(this.taskForm.value);
-        console.log(this.taskForm.value);
+        // console.log(this.taskForm.value);
         this.formService.formStatus.set(false);
         this.taskForm.reset();
         this.router.navigate(['/tasks']);

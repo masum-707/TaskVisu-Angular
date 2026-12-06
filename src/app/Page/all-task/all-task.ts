@@ -43,7 +43,7 @@ export class AllTask {
     this.taskService.sortType.set('');
     this.taskService.text.set('');
     this.taskService.taskList.set([]);
-    console.log('All task component destroy');
+    // console.log('All task component destroy');
   }
 
 }

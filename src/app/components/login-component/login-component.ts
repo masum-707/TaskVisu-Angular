@@ -41,7 +41,7 @@ export class LoginComponent {
       this.router.navigate(['/dashboard']);
     } catch (e: any) {
       this.errorMessage.set(e?.message || 'An unknown error occurred');
-      console.log(this.errorMessage);
+      // console.log(this.errorMessage);
     }
   }
 }
