@@ -31,7 +31,7 @@
               <td>{{ task.is_active ? '✓' : '✗' }}</td>
               <td>{{ task.custom_id ? task.custom_id : '-' }}</td>
               <td>{{ task.name ?? '-' }}</td>
-              <td>{{ task.description_plain ?? '-' }}</td>
+              <td>{{ task.description_plain? task.description_plain :'-' }}</td>
               <td>{{ task.responsible.name ?? '-' }}</td>
               <td>{{ task.creator.name ?? '-' }}</td>
               <td>{{ task.task_priority?.custom_id ?? '-' }}</td>
