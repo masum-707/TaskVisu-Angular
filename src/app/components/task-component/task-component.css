@@ -62,7 +62,7 @@
   max-height: min(58vh, calc(100dvh - 320px));
   overflow: auto;
   overscroll-behavior: contain;
-  scrollbar-color: #d8e4af #f4f4f8;
+   scrollbar-color: #747473 #f4f4f8;
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
 }
@@ -99,7 +99,7 @@
   background: #f4f4f9;
   color: #000;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 750;
   letter-spacing: 0.035em;
   text-align: left;
   text-transform: uppercase;
@@ -170,7 +170,7 @@
 }
 
 .task-row:hover td {
-  background: #f1f1f9;
+  background: #d4d4d4;
 }
 
 .task-id-cell {

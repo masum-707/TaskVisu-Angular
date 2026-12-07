@@ -29,6 +29,7 @@ export class TaskComponent implements OnInit {
   constructor() {
     effect(() => {
       this.taskService.page();
+      this.taskService.taskList();
       const scrollContainer = this.tableScroll?.nativeElement;
       if (scrollContainer) {
         scrollContainer.scrollTop = 0;
