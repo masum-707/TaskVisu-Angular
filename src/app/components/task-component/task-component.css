@@ -81,7 +81,7 @@
 }
 
 .table-scroll {
-  max-height: min(64vh, calc(100dvh - 270px));
+  max-height: min(70vh, calc(100dvh - 180px));
   overflow: auto;
   overscroll-behavior: contain;
    scrollbar-color: #747473 #f4f4f8;
