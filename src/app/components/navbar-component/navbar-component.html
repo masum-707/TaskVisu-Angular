@@ -1,12 +1,21 @@
 @if (authService.loginStatus()) {
-  <nav class="navbar">
-    <div (click)="sidebarService.toggle()" style="cursor: pointer">☰ SideBar</div>
-    <div>Task Visu</div>
-    <div>
-      <span style="margin-right: 10px"
-        >User: {{ authService.userInfo?.username ? authService.userInfo.name + ` Bhai`: 'guest ' }}
+  <nav class="navbar" aria-label="Main navigation">
+    <button
+      class="sidebar-toggle"
+      type="button"
+      aria-label="Toggle sidebar"
+      [attr.aria-expanded]="!sidebarService.isSidebarHidden()"
+      (click)="sidebarService.toggle()"
+    >
+      <span class="menu-icon" aria-hidden="true">☰</span>
+      <span class="sidebar-label">Sidebar</span>
+    </button>
+    <div class="brand">Task Visu</div>
+    <div class="navbar-actions">
+      <span class="user-name">
+        User: {{ authService.userInfo?.name || authService.userInfo?.username || 'Guest' }}
       </span>
-      <button (click)="authService.logOut()">LogOut</button>
+      <button class="logout-button" type="button" (click)="authService.logOut()">Log out</button>
     </div>
   </nav>
   <app-sidebar-component></app-sidebar-component>
