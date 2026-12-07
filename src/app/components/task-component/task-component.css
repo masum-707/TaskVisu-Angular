@@ -24,10 +24,32 @@
 .table-toolbar {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
   gap: 16px;
   padding: 14px 18px;
   border-bottom: 1px solid #e9e9f1;
+}
+
+.task-create-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.create-task-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #222246;
+  border-radius: 8px;
+  background: #222246;
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.create-task-btn:hover {
+  background: #34345e;
 }
 
 .search-actions {

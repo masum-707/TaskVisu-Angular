@@ -9,6 +9,7 @@ import { SortingService } from '../../services/sorting-service/sorting-service';
 import { Sorting } from '../sorting/sorting';
 import { LocalStorage } from '../../services/localStorage-service/local-storage';
 import { config } from '../../config/config';
+import { FormService } from '../../services/form-service/form';
 
 @Component({
   selector: 'app-task-component',
@@ -23,6 +24,7 @@ export class TaskComponent implements OnInit {
   authService = inject(AuthService);
   sortingService = inject(SortingService);
   localStorage = inject(LocalStorage);
+  formService = inject(FormService);
 
   @ViewChild('tableScroll') tableScroll?: ElementRef<HTMLDivElement>;
 
@@ -72,6 +74,12 @@ export class TaskComponent implements OnInit {
       default:
         return 'priority-pill--default';
     }
+  }
+
+  openCreateTaskForm(): void {
+    this.taskService.existingTaskById.set({});
+    this.formService.createtask.set(true);
+    this.formService.formStatus.set(true);
   }
 
   @HostListener('document:click', ['$event'])
