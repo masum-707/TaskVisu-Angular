@@ -1,7 +1,11 @@
-*{
-margin: 0;
-font-family: sans-serif;
-padding: 0;
+:host {
+  display: block;
+}
+
+* {
+  margin: 0;
+  font-family: sans-serif;
+  padding: 0;
 }
 
 .toast-message {

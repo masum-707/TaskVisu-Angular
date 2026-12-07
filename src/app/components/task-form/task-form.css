@@ -5,7 +5,7 @@
 .form-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 8;
+  z-index: 1002;
   background: rgb(15 23 42 / 58%);
   backdrop-filter: blur(2px);
 }
@@ -13,7 +13,7 @@
 .form-container {
   position: fixed;
   inset: calc(50% + 28px) auto auto 50%;
-  z-index: 9;
+  z-index: 1003;
   display: flex;
   width: min(1330px, calc(100vw - 48px));
   height: min(850px, calc(100dvh - 104px));
@@ -25,6 +25,11 @@
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 24px 70px rgb(3 18 32 / 30%);
+}
+
+.form-container.sidebar-visible {
+  left: calc(50% + 140px);
+  width: min(1330px, calc(100vw - 304px));
 }
 
 .dialog-header {
@@ -248,7 +253,23 @@
     min-height: 0;
   }
 
+  .form-container.sidebar-visible {
+    left: 50%;
+    width: calc(100vw - 28px);
+  }
+
+  .field-grid--overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .field-grid--details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .form-container.sidebar-visible .field-grid--overview,
+  .form-container.sidebar-visible .field-grid--details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

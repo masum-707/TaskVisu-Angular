@@ -7,6 +7,7 @@ import { ApiService } from '../../services/api-service/api-service';
 import { TaskService } from '../../services/task-service/task-service';
 import { ConfirmService } from '../../services/confirm-service/confirm-service';
 import { ToastService } from '../../services/toast-service/toast-service';
+import { Sidebar } from '../../services/sidebar-service/sidebar';
 
 @Component({
   selector: 'app-task-form',
@@ -21,6 +22,7 @@ export class TaskForm {
   router = inject(Router);
   apiService = inject(ApiService);
   taskService = inject(TaskService);
+  sidebarService = inject(Sidebar);
 
   taskForm = new FormGroup(
     {

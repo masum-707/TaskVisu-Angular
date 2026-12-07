@@ -1,0 +1,81 @@
+.task-create-container {
+  box-sizing: border-box;
+  margin: 92px 32px 32px 280px;
+  transition: margin-left 0.3s ease;
+}
+
+.task-create-container.sidebar-hidden {
+  margin-left: 32px;
+}
+
+.task-create-card {
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid #dce3eb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
+}
+
+.task-create-card h1 {
+  margin: 0;
+  color: #23364b;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  text-align: center;
+}
+
+.intro {
+  margin: 24px 0 12px;
+  color: #46566b;
+  line-height: 1.5;
+}
+
+.task-guidelines {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 24px;
+  color: #344256;
+  line-height: 1.55;
+}
+
+.task-guidelines li {
+  padding-left: 4px;
+}
+
+.create-btn {
+  display: block;
+  min-height: 42px;
+  margin: 28px auto 0;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 7px;
+  background: #222246;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.create-btn:hover {
+  background: #353565;
+}
+
+.create-btn:focus-visible {
+  outline: 3px solid #8294ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .task-create-container {
+    margin: 84px 16px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-create-container {
+    transition: none;
+  }
+}

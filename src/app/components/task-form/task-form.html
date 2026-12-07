@@ -1,6 +1,12 @@
 @if (formService.formStatus()) {
   <div class="form-backdrop"></div>
-  <section class="form-container" role="dialog" aria-modal="true" aria-labelledby="task-form-title">
+  <section
+    class="form-container"
+    [class.sidebar-visible]="!sidebarService.isSidebarHidden()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="task-form-title"
+  >
     <header class="dialog-header">
       <h1 id="task-form-title">{{ taskService.task().id ? 'Edit task' : 'Add task' }}</h1>
     </header>

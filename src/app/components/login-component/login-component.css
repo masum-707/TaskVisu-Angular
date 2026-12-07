@@ -1,15 +1,19 @@
 :host {
   display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
   min-height: 100vh;
   min-height: 100dvh;
+  overflow-y: auto;
   color: #17243b;
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
 .auth-shell {
   display: grid;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 99vh;
+  min-height: 99dvh;
   box-sizing: border-box;
   place-items: center;
   padding: 24px;

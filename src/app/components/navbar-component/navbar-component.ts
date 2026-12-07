@@ -9,6 +9,9 @@ import { SidebarComponent } from '../sidebar-component/sidebar-component';
   templateUrl: './navbar-component.html',
   styleUrl: './navbar-component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[style.height]': "authService.loginStatus() ? '56px' : '0px'",
+  },
 })
 export class NavbarComponent {
   sidebarService = inject(Sidebar);
