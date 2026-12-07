@@ -1,7 +1,7 @@
 .sidebar {
     position: fixed;
-    min-height: calc(100dvh - 72px);
-    margin-top: 5px;
+    top: 61px;
+    height: calc(100dvh - 61px);
     padding-left: 15px;
     width: 200px;
     background-color: rgb(12, 15, 36);

@@ -6,23 +6,23 @@
   z-index: 8;
 }
 
-.form-container { 
-  margin: 8% auto; 
-  height: 600px; 
-  width: 400px; 
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.6); 
-  background: white; 
-  padding: 20px 15px; 
-  box-sizing: border-box; 
-  border-radius: 8px; 
-  position: fixed; 
-  bottom: 0; 
-  right: 15px; 
-  left: 15px; 
-  top: 50px; 
-  border: 3px solid #f1f1f1; 
+.form-container {
+  position: fixed;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: auto;
+  width: min(400px, calc(100vw - 30px));
+  max-height: calc(100dvh - 56px);
+  margin: 0;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  background: white;
+  padding: 20px 15px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 3px solid #f1f1f1;
   z-index: 9;
-  overflow-y: auto; 
+  overflow-y: auto;
 }
 
 
