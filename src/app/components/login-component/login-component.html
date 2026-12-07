@@ -1,74 +1,88 @@
 @if (!authService.loginStatus()) {
-  <body>
-    <main class="container">
-      <div class="card">
-        <p style="justify-self: start; font-weight: 700">Shopfloor Suite</p>
-        <h1>Schertech</h1>
-        <h1>TaskVisu Lite</h1>
-        <br />
-        <form [formGroup]="login" (ngSubmit)="onSubmit()" #loginForm="ngForm">
-          <label>Username<span style="color: red">* </span> </label>
-          <input
-            type="text"
-            formControlName="username"
-            placeholder="Enter your username"
-            autocomplete="username"
-            required
-          />
-          <br />
-          @if (login.get('username')?.touched && login.get('username')?.hasError('required')) {
-            <span class="errorText">user name required</span>
-          }
-          <br />
-          <label>Password<span style="color: red">*  </span></label>
-          <div class="password-field">
+  <main class="auth-shell">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-content">
+        <div class="product-brand">
+          <span class="product-suite">Shopfloor Suite</span>
+          <p><strong>Schertech</strong><span>TaskVisu Lite</span></p>
+        </div>
+
+        <div class="form-heading">
+          <span class="form-eyebrow">WELCOME BACK</span>
+          <h1 id="login-title">Sign in to your account</h1>
+          <p>Enter your details below to continue.</p>
+        </div>
+
+        <form [formGroup]="login" (ngSubmit)="onSubmit()">
+          <div class="form-field">
+            <label for="username">Username <span aria-hidden="true">*</span></label>
             <input
-              autocomplete="current-password"
-              [type]="passwordVisible() ? 'text' : 'password'"
-              formControlName="password"
+              id="username"
+              type="text"
+              formControlName="username"
+              placeholder="Enter your username"
+              autocomplete="username"
               required
-              placeholder="Enter your password"
+              [attr.aria-invalid]="login.get('username')?.touched && login.get('username')?.hasError('required')"
+              [attr.aria-describedby]="login.get('username')?.touched && login.get('username')?.hasError('required') ? 'username-error' : null"
             />
-            <button
-              class="password-toggle"
-              type="button"
-              [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
-              [attr.aria-pressed]="passwordVisible()"
-              (click)="passwordVisible.update((visible) => !visible)"
-            >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                @if (passwordVisible()) {
-                  <path d="M3 3l18 18" />
-                  <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
-                  <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.3 4.5 9 7-.3 1.1-1.1 2.4-2.2 3.5" />
-                  <path d="M6.2 6.2C3.9 7.6 2.4 10 2 12c.7 2.5 4 7 10 7 1.2 0 2.3-.2 3.3-.6" />
-                } @else {
-                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
-                  <circle cx="12" cy="12" r="3" />
-                }
-              </svg>
-            </button>
+            @if (login.get('username')?.touched && login.get('username')?.hasError('required')) {
+              <span class="field-error" id="username-error">Username is required.</span>
+            }
           </div>
-          <br />
-          @if (login.get('password')?.touched && login.get('password')?.hasError('required')) {
-            <span class="errorText">Password required</span>
-          }
-          <br />
-          <button type="submit" [disabled]="login.invalid">Log in</button>
-          <br />
+
+          <div class="form-field">
+            <label for="password">Password <span aria-hidden="true">*</span></label>
+            <div class="password-field">
+              <input
+                id="password"
+                autocomplete="current-password"
+                [type]="passwordVisible() ? 'text' : 'password'"
+                formControlName="password"
+                required
+                placeholder="Enter your password"
+                [attr.aria-invalid]="login.get('password')?.touched && login.get('password')?.hasError('required')"
+                [attr.aria-describedby]="login.get('password')?.touched && login.get('password')?.hasError('required') ? 'password-error' : null"
+              />
+              <button
+                class="password-toggle"
+                type="button"
+                [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+                [attr.aria-pressed]="passwordVisible()"
+                (click)="passwordVisible.update((visible) => !visible)"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  @if (passwordVisible()) {
+                    <path d="M3 3l18 18" />
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.3 4.5 9 7-.3 1.1-1.1 2.4-2.2 3.5" />
+                    <path d="M6.2 6.2C3.9 7.6 2.4 10 2 12c.7 2.5 4 7 10 7 1.2 0 2.3-.2 3.3-.6" />
+                  } @else {
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                    <circle cx="12" cy="12" r="3" />
+                  }
+                </svg>
+              </button>
+            </div>
+            @if (login.get('password')?.touched && login.get('password')?.hasError('required')) {
+              <span class="field-error" id="password-error">Password is required.</span>
+            }
+          </div>
+
+          <button class="submit-button" type="submit" [disabled]="login.invalid">Log in</button>
           @if (errorMessage() && !authService.loginStatus()) {
-            <span class="errorText" style="justify-self: center">{{ errorMessage() }}</span>
+            <p class="login-error" role="alert">{{ errorMessage() }}</p>
           }
         </form>
       </div>
-    </main>
-  </body>
+    </section>
+  </main>
 }
