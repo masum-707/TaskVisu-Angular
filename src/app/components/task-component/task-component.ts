@@ -1,4 +1,4 @@
-import { Component, effect, HostListener, inject, OnInit } from '@angular/core';
+import { Component, effect, ElementRef, HostListener, inject, OnInit, ViewChild } from '@angular/core';
 import { Sidebar } from '../../services/sidebar-service/sidebar';
 import { TaskService } from '../../services/task-service/task-service';
 import { ApiService } from '../../services/api-service/api-service';
@@ -24,11 +24,17 @@ export class TaskComponent implements OnInit {
   sortingService = inject(SortingService);
   localStorage = inject(LocalStorage);
 
+  @ViewChild('tableScroll') tableScroll?: ElementRef<HTMLDivElement>;
+
   constructor() {
-    // effect(() => {
-    //   this.localStorage.saveCustomizeInfo({
-    //   })
-    // })
+    effect(() => {
+      this.taskService.page();
+      const scrollContainer = this.tableScroll?.nativeElement;
+      if (scrollContainer) {
+        scrollContainer.scrollTop = 0;
+        scrollContainer.scrollLeft = 0;
+      }
+    });
   }
 
   handleHeaderClick(event: MouseEvent): void {
@@ -48,6 +54,23 @@ export class TaskComponent implements OnInit {
       this.sortingService.appliedSortColumn() === datasetId &&
       this.taskService.sortType() !== ''
     );
+  }
+
+  priorityClass(priority: string | null | undefined): string {
+    switch (priority?.trim().toLocaleLowerCase()) {
+      case 'urgent':
+        return 'priority-pill--urgent';
+      case 'high':
+        return 'priority-pill--high';
+      case 'medium':
+        return 'priority-pill--medium';
+      case 'low':
+        return 'priority-pill--low';
+      case 'standard':
+        return 'priority-pill--standard';
+      default:
+        return 'priority-pill--default';
+    }
   }
 
   @HostListener('document:click', ['$event'])

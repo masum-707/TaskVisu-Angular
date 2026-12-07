@@ -84,6 +84,23 @@ export class Dashboard {
     await this.loadOverview(this.start(), this.end());
   }
 
+  priorityClass(priority: string | null | undefined): string {
+    switch (priority?.trim().toLocaleLowerCase()) {
+      case 'urgent':
+        return 'priority-pill--urgent';
+      case 'high':
+        return 'priority-pill--high';
+      case 'medium':
+        return 'priority-pill--medium';
+      case 'low':
+        return 'priority-pill--low';
+      case 'standard':
+        return 'priority-pill--standard';
+      default:
+        return 'priority-pill--default';
+    }
+  }
+
   normalizeColor(color: string): string {
     return color.startsWith('#') ? color : `#${color}`;
   }

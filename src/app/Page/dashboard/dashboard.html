@@ -113,11 +113,15 @@
         </article>
       </div>
 
-      <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+      <section
+        class="panel tasks-panel"
+        id="dashboard-task-table"
+        aria-labelledby="tasks-heading"
+      >
         <div class="tasks-heading">
           <div>
             <h2 id="tasks-heading">Tasks this period</h2>
-            <p>{{ filteredTasks().length }} tasks shown</p>
+            <p><strong>{{ filteredTasks().length }}</strong> tasks shown</p>
           </div>
           <label class="task-search">
             <input
@@ -132,7 +136,7 @@
         </div>
 
         <div class="task-table-wrap">
-          <table>
+          <table class="task-table">
             <thead>
               <tr>
                 <th scope="col">Task</th>
@@ -149,26 +153,54 @@
                 </tr>
               } @else {
                 @for (task of filteredTasks(); track task.id) {
-                  <tr>
+                  <tr class="task-row">
                     <td>
-                      <span class="task-title">{{ task.name || 'Untitled task' }}</span>
-                      @if (task.custom_id) {
-                        <span class="task-id">{{ task.custom_id }}</span>
-                      }
+                      <div class="task-cell">
+                        <span class="task-mark" aria-hidden="true">{{
+                          task.name?.charAt(0) || 'T'
+                        }}</span>
+                        <span class="task-copy">
+                          <span class="task-title">{{ task.name || 'Untitled task' }}</span>
+                          @if (task.custom_id) {
+                            <span class="task-id">{{ task.custom_id }}</span>
+                          }
+                        </span>
+                      </div>
                     </td>
-                    <td>{{ task.responsible?.name || 'Unassigned' }}</td>
-                    <td>{{ formatDate(task.end) }}</td>
                     <td>
-                      <span class="task-priority">{{
-                        task.task_priority?.name || task.task_priority?.custom_id || '—'
-                      }}</span>
+                      <div class="responsible-cell">
+                        <span class="responsible-avatar" aria-hidden="true">{{
+                          task.responsible?.name?.charAt(0) || '?'
+                        }}</span>
+                        <span class="responsible-name">{{
+                          task.responsible?.name || 'Unassigned'
+                        }}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <span
+                        class="task-due-date"
+                        [class.task-due-date--overdue]="isPastDue(task.end, task.completion)"
+                        [class.task-due-date--missing]="!task.end"
+                      >
+                        {{ formatDate(task.end) }}
+                      </span>
+                    </td>
+                    <td>
+                      <span
+                        [class]="'priority-pill ' + priorityClass(
+                          task.task_priority?.name || task.task_priority?.custom_id
+                        )"
+                      >
+                        {{ task.task_priority?.name || task.task_priority?.custom_id || 'No priority' }}
+                      </span>
                     </td>
                     <td>
                       <div class="task-progress">
                         <span class="progress-track">
                           <span [style.width.%]="progressValue(task.completion)"></span>
                         </span>
-                        <span>{{ progressValue(task.completion) }}%</span>
+                        <span class="task-progress-value">{{ progressValue(task.completion) }}%</span>
                       </div>
                     </td>
                   </tr>

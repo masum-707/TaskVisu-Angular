@@ -1,52 +1,148 @@
 @if (authService.loginStatus()) {
-  <div class="task-container" [class.sidebar-hidden]="sidebarService.isSidebarHidden()">
+  <section class="task-container" [class.sidebar-hidden]="sidebarService.isSidebarHidden()">
     <div class="table-container">
-      <div class="search-actions">
-        <app-searchbar-component></app-searchbar-component>
-        <button (click)="taskService.refresh()">Refresh</button>
-      </div>
+      <header class="table-toolbar">
+        <div class="search-actions">
+          <app-searchbar-component></app-searchbar-component>
+          <button type="button" class="refresh-btn" (click)="taskService.refresh()">
+            Refresh
+          </button>
+        </div>
+      </header>
 
       <app-sorting
         [style.left.px]="sortingService.dialogPosition().left"
         [style.top.px]="sortingService.dialogPosition().top"
       ></app-sorting>
 
-      <table class="table">
-        <thead (click)="handleHeaderClick($event)">
-          <th>Active</th>
-          <th data-id="custom_id" [class.sorted-column]="isSortedColumn('custom_id')">Task Id</th>
-          <th data-id="name" [class.sorted-column]="isSortedColumn('name')">Task name</th>
-          <th data-id="description_plain" [class.sorted-column]="isSortedColumn('description_plain')">Description</th>
-          <th data-id="responsible.name" [class.sorted-column]="isSortedColumn('responsible.name')">Responsible</th>
-          <th data-id="creator.name" [class.sorted-column]="isSortedColumn('creator.name')">Creator</th>
-          <th data-id="task_priority" [class.sorted-column]="isSortedColumn('task_priority')">Priority</th>
-          <th data-id="end" [class.sorted-column]="isSortedColumn('end')">End Date</th>
-          <th data-id="completion" [class.sorted-column]="isSortedColumn('completion')">Progress</th>
-          <th>OverDue</th>
-          <th>Action</th>
-        </thead>
-        <tbody (click)="taskService.handleTaskAction($event)">
-          @for (task of taskService.taskList(); track task.id) {
+      <div #tableScroll class="table-scroll">
+        <table class="table" aria-label="Tasks">
+          <thead (click)="handleHeaderClick($event)">
             <tr>
-              <td>{{ task.is_active ? '✓' : '✗' }}</td>
-              <td>{{ task.custom_id ? task.custom_id : '-' }}</td>
-              <td>{{ task.name ?? '-' }}</td>
-              <td>{{ task.description_plain? task.description_plain :'-' }}</td>
-              <td>{{ task.responsible.name ?? '-' }}</td>
-              <td>{{ task.creator.name ?? '-' }}</td>
-              <td>{{ task.task_priority?.custom_id ?? '-' }}</td>
-              <td>{{ task.displayEnd }}</td>
-              <td>{{ task.progressLabel }}%</td>
-              <td>{{ task.isOverdue ? 'YES' : 'NO' }}</td>
-              <td><button class="delete-btn" style="background-color: rgb(190, 40, 40);color: white;font-weight: 700;padding: 6px;border-radius: 8px;width: 60px;">Delete</button></td>
+              <th scope="col">Active</th>
+              <th
+                scope="col"
+                data-id="custom_id"
+                [class.sorted-column]="isSortedColumn('custom_id')"
+              >
+                Task Id
+              </th>
+              <th scope="col" data-id="name" [class.sorted-column]="isSortedColumn('name')">
+                Task name
+              </th>
+              <th
+                scope="col"
+                data-id="description_plain"
+                [class.sorted-column]="isSortedColumn('description_plain')"
+              >
+                Description
+              </th>
+              <th
+                scope="col"
+                data-id="responsible.name"
+                [class.sorted-column]="isSortedColumn('responsible.name')"
+              >
+                Responsible
+              </th>
+              <th
+                scope="col"
+                data-id="creator.name"
+                [class.sorted-column]="isSortedColumn('creator.name')"
+              >
+                Creator
+              </th>
+              <th
+                scope="col"
+                data-id="task_priority"
+                [class.sorted-column]="isSortedColumn('task_priority')"
+              >
+                Priority
+              </th>
+              <th scope="col" data-id="end" [class.sorted-column]="isSortedColumn('end')">
+                End Date
+              </th>
+              <th
+                scope="col"
+                data-id="completion"
+                [class.sorted-column]="isSortedColumn('completion')"
+              >
+                Progress
+              </th>
+              <th scope="col">OverDue</th>
+              <th scope="col">Action</th>
             </tr>
-          } @empty {
-            <h1 style="justify-self: center">No Task</h1>
-          }
-        </tbody>
-      </table>
-      <br />
-      <app-pagination-component></app-pagination-component>
+          </thead>
+          <tbody (click)="taskService.handleTaskAction($event)">
+            @for (task of taskService.taskList(); track task.id) {
+              <tr class="task-row">
+                <td>
+                  <span
+                    class="status-pill"
+                    [class.status-pill--active]="task.is_active"
+                    [class.status-pill--inactive]="!task.is_active"
+                  >
+                    {{ task.is_active ? '✓' : '✗' }}
+                  </span>
+                </td>
+                <td class="task-id-cell">{{ task.custom_id ? task.custom_id : '-' }}</td>
+                <td>
+                  <span class="task-name" [title]="task.name ?? '-'">
+                    {{ task.name ?? '-' }}
+                  </span>
+                </td>
+                <td class="description-cell">
+                  @if (task.description_plain) {
+                    <span class="task-description" [title]="task.description_plain">
+                      {{ task.description_plain }}
+                    </span>
+                  } @else {
+                    <span class="task-description task-description--empty">-</span>
+                  }
+                </td>
+                <td>{{ task.responsible.name ?? '-' }}</td>
+                <td>{{ task.creator.name ?? '-' }}</td>
+                <td>
+                  <span [class]="'priority-pill ' + priorityClass(task.task_priority?.custom_id)">
+                    {{ task.task_priority?.custom_id ?? '-' }}
+                  </span>
+                </td>
+                <td>{{ task.displayEnd }}</td>
+                <td>
+                  <div class="completion-cell">
+                    <span class="completion-track">
+                      <span [style.width.%]="task.progressLabel"></span>
+                    </span>
+                    <strong>{{ task.progressLabel }}%</strong>
+                  </div>
+                </td>
+                <td>
+                  <span
+                    class="overdue-pill"
+                    [class.overdue-pill--yes]="task.isOverdue"
+                    [class.overdue-pill--no]="!task.isOverdue"
+                  >
+                    {{ task.isOverdue ? 'YES' : 'NO' }}
+                  </span>
+                </td>
+                <td>
+                  <button type="button" class="delete-btn" aria-label="Delete task">Delete</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td class="empty-state" colspan="11">
+                  <span class="empty-state-icon" aria-hidden="true">—</span>
+                  <strong>No Task</strong>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="table-footer">
+        <app-pagination-component></app-pagination-component>
+      </footer>
     </div>
-  </div>
+  </section>
 }

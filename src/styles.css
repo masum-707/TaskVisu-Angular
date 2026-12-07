@@ -100,3 +100,205 @@ a[routerLink]:not(.active) {
     margin: 5px 0 !important;
   }
 }
+
+#dashboard-task-table {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#dashboard-task-table .tasks-heading {
+  padding: 14px 18px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+#dashboard-task-table .tasks-heading p strong {
+  color: #2e638f;
+  font-weight: 750;
+}
+
+#dashboard-task-table .task-search input {
+  width: min(220px, 100%);
+  border-color: #e2e8f0;
+  background: #f9fbfd;
+}
+
+#dashboard-task-table .task-search input:focus {
+  border-color: #4a91c6;
+  outline: 3px solid rgb(74 145 198 / 15%);
+}
+
+#dashboard-task-table .task-table {
+  table-layout: fixed;
+}
+
+#dashboard-task-table .task-table th {
+  padding: 11px 10px;
+  color: #68778c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+#dashboard-task-table .task-table th:nth-child(1) {
+  width: 32%;
+}
+
+#dashboard-task-table .task-table th:nth-child(2) {
+  width: 22%;
+}
+
+#dashboard-task-table .task-table th:nth-child(3),
+#dashboard-task-table .task-table th:nth-child(4) {
+  width: 15%;
+}
+
+#dashboard-task-table .task-table th:nth-child(5) {
+  width: 16%;
+}
+
+#dashboard-task-table .task-table td {
+  padding: 11px 10px;
+  vertical-align: middle;
+}
+
+#dashboard-task-table .task-row:nth-child(even) td {
+  background: #fbfcfe;
+}
+
+#dashboard-task-table .task-row:hover td {
+  background: #f1f7fc;
+}
+
+#dashboard-task-table .task-cell,
+#dashboard-task-table .responsible-cell {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+#dashboard-task-table .task-mark,
+#dashboard-task-table .responsible-avatar {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9px;
+  background: #edf4fb;
+  color: #3c78a7;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+#dashboard-task-table .responsible-avatar {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #edf5f2;
+  color: #39836a;
+  font-size: 0.68rem;
+}
+
+#dashboard-task-table .task-copy {
+  display: block;
+  min-width: 0;
+}
+
+#dashboard-task-table .task-title {
+  max-width: none;
+  color: #26364e;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+#dashboard-task-table .task-id {
+  margin-top: 3px;
+  color: #8d99a9;
+  font-size: 0.67rem;
+}
+
+#dashboard-task-table .responsible-name {
+  overflow: hidden;
+  color: #506078;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#dashboard-task-table .task-due-date {
+  color: #586980;
+  font-size: 0.73rem;
+  white-space: nowrap;
+}
+
+#dashboard-task-table .task-due-date--overdue {
+  color: #bf3f4e;
+  font-weight: 700;
+}
+
+#dashboard-task-table .task-due-date--missing {
+  color: #9aa5b5;
+}
+
+#dashboard-task-table .priority-pill {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 5px 8px;
+  border-radius: 99px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#dashboard-task-table .priority-pill--urgent {
+  background: #fff0f2;
+  color: #a61f36;
+}
+
+#dashboard-task-table .priority-pill--high {
+  background: #fff3ef;
+  color: #b64236;
+}
+
+#dashboard-task-table .priority-pill--medium {
+  background: #fff8df;
+  color: #9c7000;
+}
+
+#dashboard-task-table .priority-pill--low {
+  background: #eaf8f0;
+  color: #14804a;
+}
+
+#dashboard-task-table .priority-pill--standard {
+  background: #edf5ff;
+  color: #2563aa;
+}
+
+#dashboard-task-table .priority-pill--default {
+  background: #f1f4f8;
+  color: #6d7b91;
+}
+
+#dashboard-task-table .task-progress {
+  gap: 8px;
+}
+
+#dashboard-task-table .progress-track {
+  width: 58px;
+  height: 7px;
+  background: #e9eef4;
+}
+
+#dashboard-task-table .progress-track span {
+  background: linear-gradient(90deg, #398bc3, #55b3a5);
+}
+
+#dashboard-task-table .task-progress-value {
+  color: #596a81;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
