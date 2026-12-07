@@ -1,31 +1,123 @@
+:host {
+  display: block;
+}
+
 .sidebar {
-    position: fixed;
-    top: 61px;
-    height: calc(100dvh - 61px);
-    padding-left: 15px;
-    width: 200px;
-    background-color: rgb(12, 15, 36);
-    color: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-sizing: border-box;
-    transition: transform 0.3s ease;
-    z-index: 1000;
+  position: fixed;
+  top: 61px;
+  left: 8px;
+  margin-bottom: 4px;
+  display: flex;
+  width: 255px;
+  max-width: calc(100vw - 24px);
+  height: calc(100dvh - 61px);
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: rgb(12, 15, 36);
+  color: white;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar[hidden] {
+  display: none;
 }
 
 .sidebar.hidden {
-    transform: translateX(-250px);
+  transform: translateX(-100%);
 }
 
 .navigation {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    margin-top: 15px;
+  margin-top: 7px;
 }
 
-ul>li {
-    padding: 5px;
-    font-size: large;
-    font-weight: 780;
+.navigation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation-list a,
+.settings-item {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  padding: 0 9px;
+  border-radius: 7px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navigation-list a {
+  border-left: 3px solid transparent;
+  transition: background-color 150ms ease;
+}
+
+.navigation-list a:hover,
+.navigation-list a.active {
+  background-color: rgb(255 255 255 / 12%);
+}
+
+.navigation-list a.active {
+  border-left-color: white;
+}
+
+.navigation-list svg,
+.settings-item > svg:first-child {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  fill: currentColor;
+}
+
+.navigation-list span,
+.settings-item span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 255 255 / 70%);
+}
+
+.settings-item {
+  min-height: 40px;
+}
+
+.settings-chevron {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin-left: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.navigation-list a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .navigation-list a {
+    transition: none;
+  }
 }

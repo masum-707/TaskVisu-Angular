@@ -33,6 +33,7 @@
   align-items: center;
   padding: 0 24px;
   border-bottom: 1px solid #e8edf2;
+  background: #fff;
 }
 
 .dialog-header h1 {
@@ -63,7 +64,7 @@
 
 .form-tab:hover,
 .form-tab--active {
-  color: #17668a;
+  color: #111827;
 }
 
 .form-tab--disabled {
@@ -79,7 +80,7 @@
   left: 0;
   height: 3px;
   border-radius: 3px 3px 0 0;
-  background: #17668a;
+  background: #111827;
   content: '';
 }
 
@@ -130,7 +131,7 @@
 }
 
 .form-group label {
-  color: #53647a;
+  color: #111827;
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -183,8 +184,8 @@
 .field-wrapper input:focus,
 .field-wrapper select:focus,
 .field-wrapper textarea:focus {
-  border-color: #3184a9;
-  box-shadow: 0 0 0 3px rgb(49 132 169 / 14%);
+  border-color: #111827;
+  box-shadow: 0 0 0 3px rgb(17 24 39 / 12%);
 }
 
 .form-group--description {
@@ -221,12 +222,12 @@
 }
 
 .submit-button {
-  background: #17668a;
+  background: #111827;
   color: #fff;
 }
 
 .submit-button:hover {
-  background: #105777;
+  background: #27272a;
 }
 
 .cancel-button {

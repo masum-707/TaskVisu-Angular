@@ -1,4 +1,22 @@
 <div class="search" [class.compact]="compact">
-  <input #searchInput type="text" placeholder="Search..." (input)="onTyping($event)" />
-  <button class="search-icon">🔎</button>
+  <input
+    type="search"
+    placeholder="Search..."
+    aria-label="Search tasks"
+    [value]="searchValue"
+    (input)="onTyping($event)"
+  />
+  @if (searchValue) {
+    <button
+      type="button"
+      class="clear-search"
+      aria-label="Clear search"
+      title="Clear search"
+      (click)="clearSearch()"
+    >
+      ×
+    </button>
+  } @else {
+    <span class="search-icon" aria-hidden="true">🔎</span>
+  }
 </div>
