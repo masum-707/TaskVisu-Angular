@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { config } from '../../config/config';
 import { firstValueFrom, Observable, of } from 'rxjs';
 import { task } from '../../models/task.model';
+import { DashboardOverview } from '../../models/dashboard.model';
 import { AuthService } from '../auth-service/auth-service';
 
 @Injectable({
@@ -33,9 +34,12 @@ export class ApiService {
     }
   }
 
-  async getTaskOverview(startDate = this.startDate, endDate = this.endDate) {
+  async getTaskOverview(
+    startDate = this.startDate,
+    endDate = this.endDate,
+  ): Promise<DashboardOverview> {
     const response = await firstValueFrom(
-      this.apiService.get(
+      this.apiService.get<DashboardOverview>(
         `${config.baseURL}task-visu/overview?current_date=${this.current}&responsible_id=${this.authService.userInfo.id}&start_date=${startDate}&end_date=${endDate}`,
         { headers: this.headers },
       ),
