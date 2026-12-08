@@ -1,67 +1,206 @@
-* {
-    font-family: sans-serif;
-    margin: 0;
+:host {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  color: #17243b;
+  font-family: "Segoe UI", Arial, sans-serif;
 }
 
-.container {
-    margin-top: 200px;
-    display: flex;
-    justify-content: center;
-    align-content: center;
+.auth-shell {
+  display: grid;
+  min-height: 99vh;
+  min-height: 99dvh;
+  box-sizing: border-box;
+  place-items: center;
+  padding: 24px;
+  background: #f4f6fa;
 }
 
-.card {
-    padding: 30px;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, .5);
-    border-radius: 20px;
-    width: 400px;
-    text-align: center;
+.login-card {
+  width: min(440px, 100%);
+  box-sizing: border-box;
+  padding: clamp(28px, 6vw, 48px);
+  border: 1px solid #e6eaf0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(22 39 66 / 8%);
+}
 
+.login-content {
+  width: 100%;
 }
-label{
-width: 90px;
-margin-bottom: 15px;
+
+.product-brand {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #edf0f4;
 }
+
+.product-suite {
+  color: #086c9a;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.product-brand p {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 7px 0 0;
+}
+
+.product-brand strong {
+  font-size: 1.1rem;
+}
+
+.product-brand p span {
+  color: #68778c;
+  font-size: 0.88rem;
+}
+
+.form-heading {
+  margin-bottom: 34px;
+}
+
+.form-eyebrow {
+  color: #086c9a;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+}
+
+.form-heading h1 {
+  margin: 13px 0 8px;
+  font-size: clamp(1.7rem, 5vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+.form-heading p {
+  margin: 0;
+  color: #68778c;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.form-field {
+  margin-bottom: 21px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #26364e;
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+.form-field label span,
+.field-error,
+.login-error {
+  color: #bd354b;
+}
+
+.form-field input {
+  width: 100%;
+  height: 50px;
+  box-sizing: border-box;
+  padding: 0 15px;
+  border: 1px solid #dfe5ed;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #17243b;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.form-field input::placeholder {
+  color: #a5afbc;
+}
+
+.form-field input:focus {
+  border-color: #086c9a;
+  box-shadow: 0 0 0 4px rgb(8 108 154 / 12%);
+}
+
+.form-field input[aria-invalid="true"] {
+  border-color: #d34b60;
+}
+
 .password-field {
-    display: inline-flex;
-    position: relative;
-    align-items: center;
-}
-.password-field input {
-    width: 180px;
-    box-sizing: border-box;
-    padding-right: 34px;
-}
-.card .password-toggle {
-    position: absolute;
-    right: 3px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    padding: 4px;
-    border: 0;
-    background: transparent;
-    color: #333;
-}
-.password-toggle svg {
-    width: 18px;
-    height: 18px;
-}
-.card button {
-    text-align: center;
-    padding: 5px;
-    background-color: rgb(20, 20, 150);
-    color: white;
-    cursor: pointer;
-    border-radius: 5px;
-    width: 80px;
-    font-weight: 700;
-}
-.errorText{
-color: red;
-font-size: small;
-position: relative;
+  position: relative;
 }
 
+.password-field input {
+  padding-right: 52px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #68778c;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.password-toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.password-toggle:focus-visible,
+.submit-button:focus-visible {
+  outline: 3px solid rgb(8 108 154 / 30%);
+  outline-offset: 2px;
+}
+
+.field-error {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.77rem;
+}
+
+.submit-button {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 10px;
+  background: #086c9a;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.submit-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.56;
+}
+
+.login-error {
+  margin: 14px 0 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .auth-shell {
+    padding: 12px;
+  }
+}

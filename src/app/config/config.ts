@@ -1,6 +1,6 @@
 export const config = {
   baseURL: 'http://crm2.test.local/api/',
-  pageSize: 10,
+  pageSize: 40,
   storageKey: {
     token: 'userToken',
     user: 'userInfo',

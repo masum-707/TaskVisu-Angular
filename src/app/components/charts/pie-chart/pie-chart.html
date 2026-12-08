@@ -1,7 +1,18 @@
-<div style="width: 350px;">
-  <canvas
-    baseChart
-    [type]="'pie'"
-    [data]="chartData()">
-  </canvas>
+<div class="chart-frame">
+  @if (hasValues()) {
+    <canvas
+      baseChart
+      [type]="'doughnut'"
+      [data]="chartData()"
+      [options]="chartOptions"
+      role="img"
+      aria-label="Task priority distribution"
+    ></canvas>
+  } @else {
+    <div class="chart-empty" aria-hidden="true"></div>
+  }
+  <div class="chart-center" aria-hidden="true">
+    <strong>{{ centerValue() }}</strong>
+    <span>tasks</span>
+  </div>
 </div>

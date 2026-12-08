@@ -10,34 +10,118 @@
   right: 0;
   z-index: 1001;
   display: flex;
+  gap: 16px;
   height: 56px;
   box-sizing: border-box;
   align-items: center;
   justify-content: space-between;
-  padding: 10px;
+  padding: 0 16px;
   margin: 0;
-  background-color: rgb(34, 34, 70);
-  font-weight: 700;
-  font-size: larger;
+  background-color: #222246;
   color: white;
-  border-radius: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
 }
 
-.navbar button {
-  padding: 5px;
-  background-color: red;
-  color: white;
+.brand {
+  font-size: 1.15rem;
   font-weight: 700;
-  border-radius: 5px;
+  white-space: nowrap;
 }
 
-@media (max-width: 768px) {
+.sidebar-toggle,
+.logout-button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 10px;
+  color: white;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.sidebar-toggle {
+  background: transparent;
+}
+
+.sidebar-toggle:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.logout-button {
+  background-color: #c21123;
+}
+
+.logout-button:hover {
+  background-color: #f00018;
+}
+
+.navbar-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-name {
+  overflow: hidden;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.sidebar-toggle:focus-visible,
+.logout-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
   .navbar {
-    padding: 6px;
-    font-size: 15px;
+    gap: 8px;
+    padding: 0 8px;
   }
 
-  .navbar button {
-    padding: 4px;
+  .sidebar-toggle,
+  .logout-button {
+    padding: 0 8px;
+  }
+
+  .navbar-actions {
+    gap: 6px;
+  }
+
+  .user-name {
+    max-width: 90px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sidebar-label,
+  .user-name {
+    display: none;
+  }
+
+  .brand {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-toggle,
+  .logout-button {
+    transition: none;
   }
 }

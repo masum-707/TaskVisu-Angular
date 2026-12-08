@@ -1,12 +1,14 @@
-<div class="task-create-container"  [class.sidebar-hidden]="sidebarService.isSidebarHidden()">
-  <h1 style="justify-self: center;margin-bottom: 50px;" >Create new Task</h1>
-  <div>
-    <ul style="font-weight: 700;">
-      <li>Complete all mandatory fields marked with an asterisk (*) in the form</li>
-      <li>Verify that all inputs and selections are accurate</li>
-      <li>Click submit to save, or review the detailed error messages shown if any fields need correction</li>
+<main class="task-create-container" [class.sidebar-hidden]="sidebarService.isSidebarHidden()">
+  <section class="task-create-card" aria-labelledby="create-task-title">
+    <h1 id="create-task-title">Create a new task</h1>
+    <p class="intro">Before you begin, review these task entry guidelines:</p>
+    <ul class="task-guidelines">
+      <li>Complete every required field marked with an asterisk (*).</li>
+      <li>Check the task name, status, progress, and responsible person before saving.</li>
+      <li>Set an end date that is the same as or later than the start date.</li>
+      <li>Keep task progress between 0% and 100%.</li>
+      <li>Review your entries and correct any validation messages before submitting.</li>
     </ul>
-    <button (click)="openForm()" class="create-btn">Create Task</button>
-  </div>
-  <app-task-form></app-task-form>
-</div>
+    <button type="button" class="create-btn" (click)="openForm()">Create Task</button>
+  </section>
+</main>

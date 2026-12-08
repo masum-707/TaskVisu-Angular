@@ -1,7 +1,14 @@
-<dialog #dialog (cancel)="onCancel($event)" class="dialog-card">
-  <p>{{ confirmService.message() }}</p>
+<dialog
+  #dialog
+  (cancel)="onCancel($event)"
+  class="dialog-card"
+  aria-labelledby="confirm-title"
+  aria-describedby="confirm-message"
+>
+  <h2 id="confirm-title" class="dialog-title">Warning</h2>
+  <p id="confirm-message" class="dialog-message">{{ confirmService.message() }}</p>
   <div class="actions">
-    <button (click)="confirmService.respond(false)" class="cancel">Cancel</button>
-    <button (click)="confirmService.respond(true)" class="confirm">Confirm</button>
+    <button type="button" (click)="confirmService.respond(false)" class="cancel">Cancel</button>
+    <button type="button" (click)="confirmService.respond(true)" class="confirm">Confirm</button>
   </div>
 </dialog>

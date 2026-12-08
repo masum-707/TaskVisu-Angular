@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 154px;
+  margin: 0 auto;
+}
+
+.chart-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.chart-empty {
+  position: absolute;
+  inset: 8%;
+  border: 13px solid #e8edf2;
+  border-radius: 50%;
+}
+
+.chart-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.chart-center strong {
+  color: #23344c;
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.chart-center span {
+  margin-top: 3px;
+  color: #8a96a8;
+  font-size: 0.68rem;
+}

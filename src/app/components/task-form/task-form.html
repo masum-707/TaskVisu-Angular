@@ -1,147 +1,189 @@
 @if (formService.formStatus()) {
   <div class="form-backdrop"></div>
-  <div class="form-container">
-    <h1 style="justify-self: center">Task Form</h1>
-    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
-      <div class="form-group">
-        <label>Task name<span style="color: red">*</span> </label>
-        <div class="field-wrapper">
-          <input type="text" formControlName="name" placeholder="Task name" required />
-          @if (taskForm.get('name')?.hasError('required') && taskForm.get('name')?.touched) {
-            <p class="error-msg">Task name required</p>
-          }
-          @if (taskForm.get('name')?.hasError('serverError')) {
-            <p class="error-msg">{{ taskForm.get('name')?.getError('serverError') }}</p>
-          }
-        </div>
-      </div>
+  <section
+    class="form-container"
+    [class.sidebar-visible]="!sidebarService.isSidebarHidden()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="task-form-title"
+  >
+    <header class="dialog-header">
+      <h1 id="task-form-title">{{ taskService.task().id ? 'Edit task' : 'Add task' }}</h1>
+    </header>
+
+    <nav class="form-tabs" aria-label="Task form sections">
+      <a class="form-tab form-tab--active" href="#overview">Overview</a>
+      <span class="form-tab form-tab--disabled" aria-disabled="true">Details</span>
+      <span class="form-tab form-tab--disabled" aria-disabled="true">Description</span>
+    </nav>
+
+    <form class="task-form" [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+      <div class="form-content">
+        <section class="form-section" id="overview" aria-label="Overview">
+          <div class="field-grid field-grid--overview">
             <div class="form-group">
-        <label>Description</label>
-        <div class="field-wrapper">
-          <textarea formControlName="description_plain" placeholder="Task description" style="width: 203px;"></textarea>
-          @if (taskForm.get('description_plain')?.hasError('serverError')) {
-            <p class="error-msg">{{ taskForm.get('description_plain')?.getError('serverError') }}</p>
-          }
-        </div>
+              <label for="task-name">Task name<span class="required-mark">*</span></label>
+              <div class="field-wrapper">
+                <input
+                  id="task-name"
+                  type="text"
+                  formControlName="name"
+                  placeholder="Task name"
+                  required
+                />
+                @if (taskForm.get('name')?.hasError('required') && taskForm.get('name')?.touched) {
+                  <p class="error-msg">Task name required</p>
+                }
+                @if (taskForm.get('name')?.hasError('serverError')) {
+                  <p class="error-msg">{{ taskForm.get('name')?.getError('serverError') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="task-active">Active status<span class="required-mark">*</span></label>
+              <div class="field-wrapper">
+                <select id="task-active" formControlName="is_active" required>
+                  <option [ngValue]="null" disabled selected>Select a value</option>
+                  <option value="1">TRUE</option>
+                  <option value="0">FALSE</option>
+                </select>
+                @if (
+                  taskForm.get('is_active')?.hasError('required') &&
+                  taskForm.get('is_active')?.touched
+                ) {
+                  <p class="error-msg">Active status is required</p>
+                }
+                @if (taskForm.get('is_active')?.hasError('serverError')) {
+                  <p class="error-msg">{{ taskForm.get('is_active')?.getError('serverError') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="task-progress">Progress<span class="required-mark">*</span></label>
+              <div class="field-wrapper">
+                <input
+                  id="task-progress"
+                  type="number"
+                  max="100"
+                  min="0"
+                  step="1"
+                  formControlName="completion"
+                  placeholder="Task completion"
+                />
+                @if (
+                  (taskForm.get('completion')?.hasError('required') ||
+                    taskForm.get('completion')?.hasError('min') ||
+                    taskForm.get('completion')?.hasError('max')) &&
+                  taskForm.get('completion')?.touched
+                ) {
+                  <p class="error-msg">Progress is required within(0-100)</p>
+                }
+                @if (taskForm.get('completion')?.hasError('serverError')) {
+                  <p class="error-msg">{{ taskForm.get('completion')?.getError('serverError') }}</p>
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" id="details" aria-label="Details">
+          <div class="field-grid field-grid--details">
+            <div class="form-group">
+              <label for="task-responsible">Responsible<span class="required-mark">*</span></label>
+              <div class="field-wrapper">
+                <select id="task-responsible" formControlName="user_id_responsible">
+                  @if (taskService.existingTaskById()?.responsible; as responsible) {
+                    <option [ngValue]="responsible.id" disabled selected hidden>
+                      {{ responsible.name }}
+                    </option>
+                  } @else {
+                    <option [ngValue]="null" disabled selected hidden>Responsible person</option>
+                  }
+                  @for (user of formService.userMap().values(); track user.id) {
+                    <option [value]="user.id">{{ user.name }}</option>
+                  }
+                </select>
+                @if (
+                  taskForm.get('user_id_responsible')?.hasError('required') &&
+                  taskForm.get('user_id_responsible')?.touched
+                ) {
+                  <p class="error-msg">Responsible name is required</p>
+                }
+                @if (taskForm.get('user_id_responsible')?.hasError('serverError')) {
+                  <p class="error-msg">
+                    {{ taskForm.get('user_id_responsible')?.getError('serverError') }}
+                  </p>
+                }
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="task-start">Start date</label>
+              <div class="field-wrapper">
+                <input id="task-start" type="date" formControlName="start" />
+                @if (taskForm.get('start')?.hasError('serverError')) {
+                  <p class="error-msg">{{ taskForm.get('start')?.getError('serverError') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="task-end">End date</label>
+              <div class="field-wrapper">
+                <input id="task-end" type="date" formControlName="end" />
+                @if (taskForm.get('end')?.touched && taskForm.hasError('dateValidityCheck')) {
+                  <p class="error-msg">End date can not be less than start date</p>
+                }
+                @if (taskForm.get('end')?.hasError('serverError')) {
+                  <p class="error-msg">{{ taskForm.get('end')?.getError('serverError') }}</p>
+                }
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="task-priority">Task priority</label>
+              <div class="field-wrapper">
+                <select id="task-priority" formControlName="task_priority_id">
+                  <option [ngValue]="null" disabled selected>Select task priority</option>
+                  @for (priority of formService.taskPriorityMap().values(); track priority.id) {
+                    <option [value]="priority.id">{{ priority.custom_id }}</option>
+                  }
+                </select>
+                @if (taskForm.get('task-priority')?.hasError('serverError')) {
+                  <p class="error-msg">
+                    {{ taskForm.get('task-priority')?.getError('serverError') }}
+                  </p>
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" id="description" aria-label="Description">
+          <div class="form-group form-group--description">
+            <label for="task-description">Description</label>
+            <div class="field-wrapper">
+              <textarea
+                id="task-description"
+                formControlName="description_plain"
+                placeholder="Add a description for this task"
+              ></textarea>
+              @if (taskForm.get('description_plain')?.hasError('serverError')) {
+                <p class="error-msg">
+                  {{ taskForm.get('description_plain')?.getError('serverError') }}
+                </p>
+              }
+            </div>
+          </div>
+        </section>
       </div>
 
-      <div class="form-group">
-        <label>Active status<span style="color: red">*</span></label>
-        <div class="field-wrapper">
-          <select formControlName="is_active" required>
-            <option [ngValue]="null" disabled selected>Select a value</option>
-            <option value="1">TRUE</option>
-            <option value="0">FALSE</option>
-          </select>
-          @if (
-            taskForm.get('is_active')?.hasError('required') && taskForm.get('is_active')?.touched
-          ) {
-            <p class="error-msg">Active status is required</p>
-          }
-          @if (taskForm.get('is_active')?.hasError('serverError')) {
-            <p class="error-msg">{{ taskForm.get('is_active')?.getError('serverError') }}</p>
-          }
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Progress<span style="color: red">*</span> </label>
-        <div class="field-wrapper">
-          <input
-            type="number"
-            max="100"
-            min="0"
-            step="1"
-            formControlName="completion"
-            placeholder="Task completion"
-          />
-          @if (
-            (taskForm.get('completion')?.hasError('required') ||
-              taskForm.get('completion')?.hasError('min') ||
-              taskForm.get('completion')?.hasError('max')) &&
-            taskForm.get('completion')?.touched
-          ) {
-            <p class="error-msg">Progress is required within(0-100)</p>
-          }
-          @if (taskForm.get('completion')?.hasError('serverError')) {
-            <p class="error-msg">{{ taskForm.get('completion')?.getError('serverError') }}</p>
-          }
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Responsible<span style="color: red">*</span> </label>
-        <div class="field-wrapper">
-          <select formControlName="user_id_responsible">
-            @if (taskService.existingTaskById()?.responsible; as responsible) {
-              <option [ngValue]="responsible.id" disabled selected hidden>
-                {{ responsible.name }}
-              </option>
-            } @else {
-              <option [ngValue]="null" disabled selected hidden>responsible name</option>
-            }
-            @for (user of formService.userMap().values(); track user.id) {
-              <option [value]="user.id">
-                {{ user.name }}
-              </option>
-            }
-          </select>
-          @if (
-            taskForm.get('user_id_responsible')?.hasError('required') &&
-            taskForm.get('user_id_responsible')?.touched
-          ) {
-            <p class="error-msg">Responsible name is required</p>
-          }
-          @if (taskForm.get('user_id_responsible')?.hasError('serverError')) {
-            <p class="error-msg">
-              {{ taskForm.get('user_id_responsible')?.getError('serverError') }}
-            </p>
-          }
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Start Date</label>
-        <div class="field-wrapper">
-          <input type="date" formControlName="start" />
-          @if (taskForm.get('start')?.hasError('serverError')) {
-            <p class="error-msg">{{ taskForm.get('start')?.getError('serverError') }}</p>
-          }
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>End Date</label>
-        <div class="field-wrapper">
-          <input type="date" formControlName="end" />
-          @if (taskForm.get('end')?.touched && taskForm.hasError('dateValidityCheck')) {
-            <p class="error-msg">End date can not be less than start date</p>
-          }
-          @if (taskForm.get('end')?.hasError('serverError')) {
-            <p class="error-msg">{{ taskForm.get('end')?.getError('serverError') }}</p>
-          }
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Task Priority</label>
-        <div class="field-wrapper">
-          <select formControlName="task_priority_id">
-            <option [ngValue]="null" disabled selected>Select task Priority</option>
-            @for (priority of formService.taskPriorityMap().values(); track priority.id) {
-              <option [value]="priority.id">{{ priority.custom_id }}</option>
-            }
-          </select>
-          @if (taskForm.get('task-priority')?.hasError('serverError')) {
-            <p class="error-msg">{{ taskForm.get('task-priority')?.getError('serverError') }}</p>
-          }
-        </div>
-      </div>
-
-      <div class="button-group">
-        <button type="submit">Submit</button>
-        <button type="reset" (click)="onCancel()">Cancel</button>
-      </div>
+      <footer class="button-group">
+        <button class="submit-button" type="submit">Save task</button>
+        <button class="cancel-button" type="reset" (click)="onCancel()">Cancel</button>
+      </footer>
     </form>
-  </div>
+  </section>
 }

@@ -65,16 +65,20 @@ export class TaskService {
     }
   }
 
-  async handleTaskAction(event: any) {
+  async handleTaskAction(event: MouseEvent): Promise<void> {
     event.preventDefault();
-    const row: any = (event.target as HTMLElement).closest(`tr`);
-    const index = row.sectionRowIndex;
-    const taskId = this.taskList()[index].id;
-    if (!row) {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) {
       return;
     }
 
-    const deleteBtn = (event.target as HTMLElement).closest('.delete-btn');
+    const row = target.closest('tr');
+    if (!row) return;
+
+    const taskId = this.taskList()[row.sectionRowIndex]?.id;
+    if (taskId === undefined) return;
+
+    const deleteBtn = target.closest('.delete-btn');
     if (deleteBtn) {
       const confirmed = await this.confirm.ask('Are you sure you want to delete this task?');
        if (confirmed) {

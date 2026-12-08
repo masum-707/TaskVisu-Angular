@@ -1,4 +1,4 @@
-import { Component, effect, HostListener, inject, OnInit } from '@angular/core';
+import { Component, effect, ElementRef, HostListener, inject, OnInit, ViewChild } from '@angular/core';
 import { Sidebar } from '../../services/sidebar-service/sidebar';
 import { TaskService } from '../../services/task-service/task-service';
 import { ApiService } from '../../services/api-service/api-service';
@@ -9,6 +9,7 @@ import { SortingService } from '../../services/sorting-service/sorting-service';
 import { Sorting } from '../sorting/sorting';
 import { LocalStorage } from '../../services/localStorage-service/local-storage';
 import { config } from '../../config/config';
+import { FormService } from '../../services/form-service/form';
 
 @Component({
   selector: 'app-task-component',
@@ -23,12 +24,20 @@ export class TaskComponent implements OnInit {
   authService = inject(AuthService);
   sortingService = inject(SortingService);
   localStorage = inject(LocalStorage);
+  formService = inject(FormService);
+
+  @ViewChild('tableScroll') tableScroll?: ElementRef<HTMLDivElement>;
 
   constructor() {
-    // effect(() => {
-    //   this.localStorage.saveCustomizeInfo({
-    //   })
-    // })
+    effect(() => {
+      this.taskService.page();
+      this.taskService.taskList();
+      const scrollContainer = this.tableScroll?.nativeElement;
+      if (scrollContainer) {
+        scrollContainer.scrollTop = 0;
+        scrollContainer.scrollLeft = 0;
+      }
+    });
   }
 
   handleHeaderClick(event: MouseEvent): void {
@@ -48,6 +57,29 @@ export class TaskComponent implements OnInit {
       this.sortingService.appliedSortColumn() === datasetId &&
       this.taskService.sortType() !== ''
     );
+  }
+
+  priorityClass(priority: string | null | undefined): string {
+    switch (priority?.trim().toLocaleLowerCase()) {
+      case 'urgent':
+        return 'priority-pill--urgent';
+      case 'high':
+        return 'priority-pill--high';
+      case 'medium':
+        return 'priority-pill--medium';
+      case 'low':
+        return 'priority-pill--low';
+      case 'standard':
+        return 'priority-pill--standard';
+      default:
+        return 'priority-pill--default';
+    }
+  }
+
+  openCreateTaskForm(): void {
+    this.taskService.existingTaskById.set({});
+    this.formService.createtask.set(true);
+    this.formService.formStatus.set(true);
   }
 
   @HostListener('document:click', ['$event'])
