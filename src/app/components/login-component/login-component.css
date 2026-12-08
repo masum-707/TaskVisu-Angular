@@ -35,13 +35,13 @@
 }
 
 .product-brand {
-  margin-bottom: 28px;
-  padding-bottom: 20px;
+  margin-bottom: 9px;
+  padding-bottom: 7px;
   border-bottom: 1px solid #edf0f4;
 }
 
 .product-suite {
-  color: #086c9a;
+  color: rgb(34, 34, 70);
   font-size: 0.7rem;
   font-weight: 750;
   letter-spacing: 0.12em;
@@ -64,19 +64,24 @@
   font-size: 0.88rem;
 }
 
+.product-brand p .product-name {
+  color: #26364e;
+  font-weight: 700;
+}
+
 .form-heading {
-  margin-bottom: 34px;
+  margin-bottom: 24px;
 }
 
 .form-eyebrow {
-  color: #086c9a;
+  color: rgb(34, 34, 70);
   font-size: 0.7rem;
   font-weight: 750;
   letter-spacing: 0.15em;
 }
 
 .form-heading h1 {
-  margin: 13px 0 8px;
+  margin: 9px 0 6px;
   font-size: clamp(1.7rem, 5vw, 2rem);
   letter-spacing: -0.04em;
 }
@@ -89,7 +94,7 @@
 }
 
 .form-field {
-  margin-bottom: 21px;
+  margin-bottom: 16px;
 }
 
 .form-field label {
@@ -118,6 +123,7 @@
   color: #17243b;
   font: inherit;
   font-size: 0.9rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .form-field input::placeholder {
@@ -125,8 +131,8 @@
 }
 
 .form-field input:focus {
-  border-color: #086c9a;
-  box-shadow: 0 0 0 4px rgb(8 108 154 / 12%);
+  border-color: rgb(34, 34, 70);
+  box-shadow: 0 0 0 4px rgb(34 34 70 / 12%);
 }
 
 .form-field input[aria-invalid="true"] {
@@ -156,6 +162,12 @@
   color: #68778c;
   cursor: pointer;
   transform: translateY(-50%);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.password-toggle:hover {
+  background: #f0f4f8;
+  color: rgb(34, 34, 70);
 }
 
 .password-toggle svg {
@@ -165,7 +177,7 @@
 
 .password-toggle:focus-visible,
 .submit-button:focus-visible {
-  outline: 3px solid rgb(8 108 154 / 30%);
+  outline: 3px solid rgb(34 34 70 / 30%);
   outline-offset: 2px;
 }
 
@@ -180,11 +192,17 @@
   min-height: 50px;
   border: 0;
   border-radius: 10px;
-  background: #086c9a;
+  background: rgb(34, 34, 70);
   color: #fff;
   cursor: pointer;
   font: inherit;
   font-weight: 700;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.submit-button:not(:disabled):hover {
+  background: rgb(25, 25, 56);
+  transform: translateY(-1px);
 }
 
 .submit-button:disabled {
@@ -197,6 +215,14 @@
   font-size: 0.83rem;
   line-height: 1.5;
   text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-field input,
+  .password-toggle,
+  .submit-button {
+    transition: none;
+  }
 }
 
 @media (max-width: 380px) {
